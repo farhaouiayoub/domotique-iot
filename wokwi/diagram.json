@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "Ayoub Farhaoui",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 20, "left": -230, "attrs": { "lux": "500" } },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 130, "left": 160, "attrs": { "temperature": "22", "humidity": "50" } },
+    { "type": "wokwi-led", "id": "lampe", "top": 20, "left": 250, "attrs": { "color": "yellow", "label": "Lampe" } },
+    { "type": "wokwi-led", "id": "ventilateur", "top": -50, "left": 190, "attrs": { "color": "blue", "label": "Ventilateur" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 100.35, "left": 140, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 33, "left": 140, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h19.2" ] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [ "h9.6", "v108" ] ],
+    [ "ldr1:AO", "esp:34", "orange", [ "h0" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v38.4", "h-211", "v-254" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v57.6", "h-218", "v-148" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v19.2", "h-48", "v-120" ] ],
+    [ "esp:18", "r1:1", "gold", [ "h0" ] ],
+    [ "r1:2", "lampe:A", "gold", [ "h0" ] ],
+    [ "lampe:C", "esp:GND.3", "black", [ "v24" ] ],
+    [ "esp:23", "r2:1", "blue", [ "h0" ] ],
+    [ "r2:2", "ventilateur:A", "blue", [ "h0" ] ],
+    [ "ventilateur:C", "esp:GND.2", "black", [ "v19.2", "h-76.8" ] ]
+  ],
+  "dependencies": {}
+}

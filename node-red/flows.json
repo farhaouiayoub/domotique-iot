@@ -1,0 +1,601 @@
+[
+  {
+    "id": "flow_maison",
+    "type": "tab",
+    "label": "Maison intelligente",
+    "disabled": false,
+    "info": "Tableau de bord du projet domotique : lit les mesures MQTT envoyees par l'ESP32."
+  },
+  {
+    "id": "cfg_broker",
+    "type": "mqtt-broker",
+    "name": "HiveMQ public",
+    "broker": "broker.hivemq.com",
+    "port": 1883,
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true
+  },
+  {
+    "id": "cfg_ui",
+    "type": "ui-base",
+    "name": "Tableau de bord",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false,
+    "allowDebugView": true
+  },
+  {
+    "id": "cfg_theme",
+    "type": "ui-theme",
+    "name": "Theme maison",
+    "colors": {
+      "surface": "#1e3a5f",
+      "primary": "#0d74ce",
+      "bgPage": "#f3f4f6",
+      "groupBg": "#ffffff",
+      "groupOutline": "#d9d9e0"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "8px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "cfg_page",
+    "type": "ui-page",
+    "name": "Maison intelligente",
+    "ui": "cfg_ui",
+    "path": "/maison",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "cfg_theme",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "g_temp",
+    "type": "ui-group",
+    "name": "Température",
+    "page": "cfg_page",
+    "width": "4",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_lux",
+    "type": "ui-group",
+    "name": "Luminosité",
+    "page": "cfg_page",
+    "width": "4",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_eq",
+    "type": "ui-group",
+    "name": "Équipements",
+    "page": "cfg_page",
+    "width": "4",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_h1",
+    "type": "ui-group",
+    "name": "Historique de la température",
+    "page": "cfg_page",
+    "width": "6",
+    "height": "1",
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "g_h2",
+    "type": "ui-group",
+    "name": "Historique de la luminosité",
+    "page": "cfg_page",
+    "width": "6",
+    "height": "1",
+    "order": 5,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "in_t",
+    "type": "mqtt in",
+    "z": "flow_maison",
+    "name": "temperature",
+    "topic": "domotique-2i2s-k7x4/temperature",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "cfg_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "ga_t",
+        "ch_t",
+        "veille"
+      ]
+    ]
+  },
+  {
+    "id": "in_l",
+    "type": "mqtt in",
+    "z": "flow_maison",
+    "name": "luminosite",
+    "topic": "domotique-2i2s-k7x4/luminosite",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "cfg_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 220,
+    "wires": [
+      [
+        "ga_l",
+        "ch_l",
+        "veille"
+      ]
+    ]
+  },
+  {
+    "id": "in_v",
+    "type": "mqtt in",
+    "z": "flow_maison",
+    "name": "ventilateur",
+    "topic": "domotique-2i2s-k7x4/ventilateur",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "cfg_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 340,
+    "wires": [
+      [
+        "et_v",
+        "veille"
+      ]
+    ]
+  },
+  {
+    "id": "in_a",
+    "type": "mqtt in",
+    "z": "flow_maison",
+    "name": "lampe",
+    "topic": "domotique-2i2s-k7x4/lampe",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "cfg_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 420,
+    "wires": [
+      [
+        "et_a",
+        "veille"
+      ]
+    ]
+  },
+  {
+    "id": "ga_t",
+    "type": "ui-gauge",
+    "z": "flow_maison",
+    "name": "Jauge Température",
+    "group": "g_temp",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "4",
+    "height": "4",
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Valeur actuelle",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 0,
+        "color": "#3b82f6"
+      },
+      {
+        "from": 24,
+        "color": "#f59e0b"
+      },
+      {
+        "from": 25,
+        "color": "#ef4444"
+      }
+    ],
+    "min": 0,
+    "max": 50,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 430,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ga_l",
+    "type": "ui-gauge",
+    "z": "flow_maison",
+    "name": "Jauge Luminosité",
+    "group": "g_lux",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "4",
+    "height": "4",
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Valeur actuelle",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "lux",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 0,
+        "color": "#6366f1"
+      },
+      {
+        "from": 300,
+        "color": "#f59e0b"
+      },
+      {
+        "from": 350,
+        "color": "#facc15"
+      }
+    ],
+    "min": 0,
+    "max": 1000,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 430,
+    "y": 200,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ch_t",
+    "type": "ui-chart",
+    "z": "flow_maison",
+    "group": "g_h1",
+    "name": "Courbe Température",
+    "label": "",
+    "order": 1,
+    "chartType": "line",
+    "category": "Température",
+    "categoryType": "str",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "HH:mm:ss",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "°C",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "",
+    "ymax": "",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "false",
+    "pointRadius": 2,
+    "showLegend": false,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#ef4444",
+      "#0095FF",
+      "#FF0000",
+      "#FF7F0E",
+      "#2CA02C",
+      "#A347E1",
+      "#D62728",
+      "#FF9896",
+      "#9467BD"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": "6",
+    "height": "5",
+    "className": "",
+    "interpolation": "linear",
+    "x": 440,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ch_l",
+    "type": "ui-chart",
+    "z": "flow_maison",
+    "group": "g_h2",
+    "name": "Courbe Luminosité",
+    "label": "",
+    "order": 1,
+    "chartType": "line",
+    "category": "Luminosité",
+    "categoryType": "str",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "HH:mm:ss",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "lux",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "",
+    "ymax": "",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "false",
+    "pointRadius": 2,
+    "showLegend": false,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#f59e0b",
+      "#0095FF",
+      "#FF0000",
+      "#FF7F0E",
+      "#2CA02C",
+      "#A347E1",
+      "#D62728",
+      "#FF9896",
+      "#9467BD"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": "6",
+    "height": "5",
+    "className": "",
+    "interpolation": "linear",
+    "x": 440,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "et_v",
+    "type": "ui-template",
+    "z": "flow_maison",
+    "group": "g_eq",
+    "page": "",
+    "ui": "",
+    "name": "Ventilateur",
+    "order": 1,
+    "width": "4",
+    "height": "1",
+    "head": "",
+    "format": "<template>\n  <div class=\"etat\" :style=\"{ background: actif ? '#93c5fd' : '#e5e7eb', color: actif ? '#111827' : '#374151' }\">\n    <span>Ventilateur</span>\n    <strong>{{ msg?.payload ?? '...' }}</strong>\n  </div>\n</template>\n\n<script>\nexport default {\n  computed: {\n    actif() { return this.msg?.payload === 'ON' }\n  }\n}\n</script>\n\n<style scoped>\n.etat { display: flex; justify-content: space-between; align-items: center;\n        padding: 0 16px; height: 100%; border-radius: 8px; font-size: 1.1rem; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 430,
+    "y": 340,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "et_a",
+    "type": "ui-template",
+    "z": "flow_maison",
+    "group": "g_eq",
+    "page": "",
+    "ui": "",
+    "name": "Lampe",
+    "order": 2,
+    "width": "4",
+    "height": "1",
+    "head": "",
+    "format": "<template>\n  <div class=\"etat\" :style=\"{ background: actif ? '#fde047' : '#e5e7eb', color: actif ? '#111827' : '#374151' }\">\n    <span>Lampe</span>\n    <strong>{{ msg?.payload ?? '...' }}</strong>\n  </div>\n</template>\n\n<script>\nexport default {\n  computed: {\n    actif() { return this.msg?.payload === 'ON' }\n  }\n}\n</script>\n\n<style scoped>\n.etat { display: flex; justify-content: space-between; align-items: center;\n        padding: 0 16px; height: 100%; border-radius: 8px; font-size: 1.1rem; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 430,
+    "y": 420,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "et_c",
+    "type": "ui-template",
+    "z": "flow_maison",
+    "group": "g_eq",
+    "page": "",
+    "ui": "",
+    "name": "ESP32",
+    "order": 3,
+    "width": "4",
+    "height": "1",
+    "head": "",
+    "format": "<template>\n  <div class=\"etat\" :style=\"{ background: actif ? '#86efac' : '#e5e7eb', color: actif ? '#111827' : '#374151' }\">\n    <span>ESP32</span>\n    <strong>{{ msg?.payload ?? '...' }}</strong>\n  </div>\n</template>\n\n<script>\nexport default {\n  computed: {\n    actif() { return this.msg?.payload === 'En ligne' }\n  }\n}\n</script>\n\n<style scoped>\n.etat { display: flex; justify-content: space-between; align-items: center;\n        padding: 0 16px; height: 100%; border-radius: 8px; font-size: 1.1rem; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 690,
+    "y": 500,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "veille",
+    "type": "trigger",
+    "z": "flow_maison",
+    "name": "Hors ligne après 10 s sans message",
+    "op1": "En ligne",
+    "op2": "Hors ligne",
+    "op1type": "str",
+    "op2type": "str",
+    "duration": "10",
+    "extend": true,
+    "overrideDelay": false,
+    "units": "s",
+    "reset": "",
+    "bytopic": "all",
+    "topic": "topic",
+    "outputs": 1,
+    "x": 430,
+    "y": 500,
+    "wires": [
+      [
+        "et_c"
+      ]
+    ]
+  },
+  {
+    "id": "debut",
+    "type": "inject",
+    "z": "flow_maison",
+    "name": "Au démarrage",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "0.5",
+    "topic": "",
+    "payload": "Hors ligne",
+    "payloadType": "str",
+    "x": 430,
+    "y": 560,
+    "wires": [
+      [
+        "et_c"
+      ]
+    ]
+  }
+]
